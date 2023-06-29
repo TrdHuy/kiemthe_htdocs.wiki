@@ -23,5 +23,9 @@
 
 ***
 
-## Cài đặt CA
+## 4.Cài đặt CA
 > > Double click file pfx vừa tạo tại 3.3, chọn Local Machine, rồi Next, Next
+> > Nhập password tại bước 3.3 khi tạo file pfx, rồi Next
+> > Chọn "Place all certificate in the following store" → Browse → Trusted root Certification Authorities → Next
+
+## 5.Khởi tạo SSC
