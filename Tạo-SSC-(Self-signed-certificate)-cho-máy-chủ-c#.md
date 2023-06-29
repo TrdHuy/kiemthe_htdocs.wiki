@@ -87,6 +87,6 @@ DNS.1 = *.google.com
 `winpty openssl pkcs12 -inkey huy.td1SC.key -in huy.td1SC.crt -export -out huy.td1SC.pfx`
 
 ## 6.Cài đặt SSC
-> > Double click file pfx vừa tạo tại 5.5, chọn Local Machine, rồi Next, Next\
-> > Nhập password và chọn "Mark this key as exportable..." rồi Next\
-> > Chọn "Place all certificate in the following store" → Browse → Personal → Next
+> > 6.1.Double click file pfx vừa tạo tại 5.5, chọn Local Machine, rồi Next, Next\
+> > 6.2.Nhập password và chọn "Mark this key as exportable..." rồi Next\
+> > 6.3.Chọn "Place all certificate in the following store" → Browse → Personal → Next
