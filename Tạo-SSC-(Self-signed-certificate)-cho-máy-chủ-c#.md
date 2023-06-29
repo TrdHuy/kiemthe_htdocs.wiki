@@ -24,8 +24,55 @@
 ***
 
 ## 4.Cài đặt CA
-> > Double click file pfx vừa tạo tại 3.3, chọn Local Machine, rồi Next, Next
-> > Nhập password tại bước 3.3 khi tạo file pfx, rồi Next
-> > Chọn "Place all certificate in the following store" → Browse → Trusted root Certification Authorities → Next
+> > 4.1.Double click file pfx vừa tạo tại 3.3, chọn Local Machine, rồi Next, Next\
+> > 4.2.Nhập password tại bước 3.3 khi tạo file pfx, rồi Next\
+> > 4.3.Chọn "Place all certificate in the following store" → Browse → Trusted root Certification Authorities → Next\
 
 ## 5.Khởi tạo SSC
+> ### 5.1.Khởi tạo public key cho SSC
+> > `winpty openssl genrsa -out <public key file name>.key 2048`
+> > **ví dụ**: \
+> > `winpty openssl genrsa -out huy.td1SC.key 2048`
+> ### 5.2.Tạo csr từ public key
+> > `winpty openssl req -new -key <public key file name>.key -out <csr file name>.csr -keyout <csr file name>.csr`
+> > **ví dụ**: \
+> > `winpty openssl req -new -key huy.td1SC.key -out huy.td1SC.csr -keyout huy.td1SC.csr`
+> ### 5.3.Tạo file config.ext dùng trong quá trình cấp chữ ký từ CA sang CSR
+> > Nếu server của bạn sử dụng địa chỉ ip cho việc truy cập hay nói cách khác là bạn không có domain
+> > > authorityKeyIdentifier=keyid,issuer\
+basicConstraints=CA:FALSE\
+keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment\
+subjectAltName = @alt_names\
+\
+[alt_names]\
+IP.1 = 'IP server'\
+\
+**Ví dụ**:\
+authorityKeyIdentifier=keyid,issuer\
+basicConstraints=CA:FALSE\
+keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment\
+subjectAltName = @alt_names\
+\
+[alt_names]\
+IP.1 = 107.127.131.89
+
+> > > ***
+> > Nếu server của bạn sử dụng domain cho việc truy cập
+> > > authorityKeyIdentifier=keyid,issuer
+basicConstraints=CA:FALSE\
+keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment\
+subjectAltName = @alt_names\
+\
+[alt_names]\
+DNS.1 = 'domain name'\
+\
+**Ví dụ**:\
+authorityKeyIdentifier=keyid,issuer\
+basicConstraints=CA:FALSE\
+keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment\
+subjectAltName = @alt_names\
+\
+[alt_names]\
+DNS.1 = *.google.com
+
+> >**Lưu ý: việc đặt ip hay domain name rất quan trọng, nếu bạn không làm đúng có thể xảy ra lỗi khi truy cập từ browser NET::ERR_CERT_COMMON_NAME_INVALID**
