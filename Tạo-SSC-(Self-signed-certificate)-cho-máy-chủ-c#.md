@@ -3,3 +3,5 @@
 ## Khởi tạo CA
 ### Tạo key cho CA
 `winpty openssl genrsa -des3 -out <key file name>.key 2048`
+ví dụ:
+`winpty openssl genrsa -des3 -out huy.td1CA.key 2048`
