@@ -76,3 +76,17 @@ subjectAltName = @alt_names\
 DNS.1 = *.google.com
 
 > >**Lưu ý: việc đặt ip hay domain name rất quan trọng, nếu bạn không làm đúng có thể xảy ra lỗi khi truy cập từ browser NET::ERR_CERT_COMMON_NAME_INVALID**
+> ### 5.4.Cấp phát chứng chỉ từ CA
+> > `winpty openssl x509 -req -in huy.td1SC.csr -CA <pem file name>.pem -CAkey <private key file name>.key -CAcreateserial -out <ssc file name>.crt -days 825 -sha256 -extfile <ext file name>.ext`\
+> > **Ví dụ**:\
+> > `winpty openssl x509 -req -in huy.td1SC.csr -CA huy.td1CA.pem -CAkey huy.td1CA.key -CAcreateserial -out huy.td1SC.crt -days 825 -sha256 -extfile config.ext`
+
+> ### 5.5.Tạo file pfx để cài đặt SSC cho server
+> > `winpty openssl pkcs12 -inkey <public key file name>.key -in <ssc file name>.crt -export -out <pfx cho ssc file name>.pfx`\
+**Ví dụ**:\
+`winpty openssl pkcs12 -inkey huy.td1SC.key -in huy.td1SC.crt -export -out huy.td1SC.pfx`
+
+## 6.Cài đặt SSC
+> > Double click file pfx vừa tạo tại 5.5, chọn Local Machine, rồi Next, Next
+> > Nhập password và chọn "Mark this key as exportable..." rồi Next
+> > Chọn "Place all certificate in the following store" → Browse → Personal → Next
