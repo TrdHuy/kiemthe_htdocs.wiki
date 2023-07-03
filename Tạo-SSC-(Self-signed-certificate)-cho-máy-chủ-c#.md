@@ -15,7 +15,7 @@
 
 > > Trong 1 số trường hợp cài CA, cần file crt như trên thiết bị IOS\ 
 > > Có thể convert pem -> crt bằng lệnh openssl hoặc đuôi pem -> crt trực tiếp\
-> >[Hướng dẫn cài CA trên IOS](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0028833)
+> > [Hướng dẫn cài CA trên IOS](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0028833)
 
 ***
 
