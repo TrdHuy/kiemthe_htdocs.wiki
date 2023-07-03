@@ -18,8 +18,8 @@
 > ### 3.3.Tạo pfx để install CA đến Store 
 > > (Có thể import trực tiếp pem tới store bằng MMC và bỏ qua bước 6 - 8)\
 > > Convert pfx với private key đính kèm:\
-> > `winpty openssl pkcs12 -inkey <key file name>.key -export -in <pem file name>.pem -out <pfx file name>.pfx `
-> > **ví dụ**: \
+> > `winpty openssl pkcs12 -inkey <key file name>.key -export -in <pem file name>.pem -out <pfx file name>.pfx`\
+> > **ví dụ**:\
 > > `winpty openssl pkcs12 -inkey huy.td1CA.key -export -in huy.td1CA.pem -out huy.td1CA.pfx`
 
 > > Convert pfx không đính kèm private key:\
