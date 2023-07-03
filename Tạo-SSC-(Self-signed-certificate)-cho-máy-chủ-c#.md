@@ -13,6 +13,9 @@
 > > **ví dụ**: \
 > > `winpty openssl req -x509 -new -nodes -key huy.td1CA.key -sha256 -days 1825 -out huy.td1CA.pem`
 
+> > Trong 1 số trường hợp cài CA, cần file crt như trên thiết bị IOS
+> > Có thể convert pem -> crt bằng lệnh openssl hoặc đuôi pem -> crt trực tiếp
+
 ***
 
 > ### 3.3.Tạo pfx để install CA đến Store 
